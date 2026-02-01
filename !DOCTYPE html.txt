@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Royal Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --lp: #ffe4e1; --dp: #ff69b4; }
+        body {
+            margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;
+            height: 100vh; background: radial-gradient(circle, #fff0f5, #ffb6c1);
+            font-family: 'Montserrat', sans-serif; overflow: hidden; text-align: center;
+        }
+        .heart { position: absolute; color: rgba(255, 182, 193, 0.6); animation: float 8s linear infinite; z-index: 0; }
+        @keyframes float { 0% { transform: translateY(110vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4rem; border-radius: 60px;
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.4);
+            border: 8px double var(--lp);
+            z-index: 10; max-width: 650px; width: 90%;
+            position: relative;
+        }
+        h1 { font-family: 'Great Vibes', cursive; font-size: 5rem; color: var(--dp); margin: 0; }
+        .name { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #ff1493; margin-bottom: 10px; }
+        p { font-size: 1.3rem; color: #ad1457; margin-bottom: 2rem; }
+        
+        #yesBtn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white; border: none; padding: 30px 80px;
+            font-size: 2.5rem; border-radius: 100px; cursor: pointer;
+            font-family: 'Dancing Script', cursive; transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+        }
+        #yesBtn:hover { transform: scale(1.2) rotate(-2deg); }
+        #noBtn { background: none; border: none; color: #d8bfd8; font-size: 0.6rem; cursor: pointer; vertical-align: bottom; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <script>
+        for (let i = 0; i < 30; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart'; heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container" id="mainCard">
+        <h1>To My Queen,</h1>
+        <div class="name">[INSERT HER NAME HERE]</div>
+        <p>I wanted to ask you something special...</p>
+        <div style="font-family: 'Great Vibes'; font-size: 3rem; margin-bottom: 30px; color: var(--dp);">Will you be my Valentine?</div>
+        <div style="display: flex; align-items: flex-end; justify-content: center; gap: 30px;">
+            <button id="yesBtn" onclick="showLove()">YES! ❤️</button>
+            <button id="noBtn" onclick="alert('Too small to click! Try the big one 😉')">no</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="celebration">
+        <h1>I'm the luckiest!</h1>
+        <p class="name">See you on the 14th! 🌹</p>
+        <div style="font-size: 6rem;">💍✨💖</div>
+    </div>
+
+    <script>
+        function showLove() {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('celebration').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
